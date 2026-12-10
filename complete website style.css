@@ -1,0 +1,592 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    /* Warm coral-pink to peach-orange gradient background */
+    background: linear-gradient(125deg, #f37b83 0%, #f68d76 48%, #f8a26a 100%);
+    position: relative;
+    overflow-x: auto;
+    padding: 40px 20px;
+}
+
+/* Subtle dotted pattern overlay on the top-left of the canvas */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 240px;
+    height: 160px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+    pointer-events: none;
+}
+
+.showcase-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    max-width: 1120px;
+    width: 100%;
+    z-index: 1;
+}
+
+/* ================= 1. MODA VERTICAL SIDEBAR ================= */
+.moda-sidebar {
+    width: 195px;
+    flex-shrink: 0;
+    background-color: #f3f2ef;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    padding: 20px 18px 24px;
+    color: #4a4a4a;
+    font-size: 10.5px;
+}
+
+.moda-logo {
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #d6a449;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.moda-search {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.moda-search input {
+    width: 100%;
+    padding: 6px 10px 6px 24px;
+    border: 1px solid #e0dfdc;
+    background: #ffffff;
+    font-size: 10px;
+    color: #555;
+    outline: none;
+}
+
+.moda-search i {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9px;
+    color: #999;
+}
+
+.moda-nav {
+    list-style: none;
+    margin-bottom: 16px;
+}
+
+.moda-nav li {
+    padding: 5.5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #555;
+    cursor: pointer;
+}
+
+.moda-nav li:hover {
+    color: #000;
+}
+
+.moda-nav li i {
+    font-size: 8px;
+    color: #888;
+}
+
+.moda-divider {
+    border: 0;
+    border-top: 1px solid #e2e1de;
+    margin: 12px 0;
+}
+
+.moda-account {
+    list-style: none;
+    margin-bottom: 14px;
+}
+
+.moda-account li {
+    padding: 4.5px 0;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.moda-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #777;
+    font-size: 10px;
+    margin-bottom: 14px;
+}
+
+.moda-payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.pay-badge {
+    font-size: 7px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 2px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.moda-footer-info h4 {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.moda-footer-info p {
+    font-size: 8px;
+    line-height: 1.45;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+/* ================= RIGHT COLUMN: 3 HEADERS ================= */
+.headers-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 42px;
+    min-width: 720px;
+}
+
+.header-card {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    width: 100%;
+}
+
+/* --- HEADER 1: FRESH --- */
+.fresh-header {
+    background-color: #0b0b0b;
+    color: #ffffff;
+}
+
+.fresh-topbar {
+    text-align: center;
+    font-size: 8.5px;
+    color: #b5b5b5;
+    padding: 5px 0;
+    border-bottom: 1px solid #1f1f1f;
+    letter-spacing: 0.4px;
+}
+
+.fresh-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 22px;
+}
+
+.fresh-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.fresh-logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.fresh-nav {
+    display: flex;
+    gap: 15px;
+    font-size: 9.5px;
+    color: #dcdcdc;
+    list-style: none;
+}
+
+.fresh-nav li {
+    cursor: pointer;
+}
+
+.fresh-nav li i {
+    font-size: 7px;
+    margin-left: 2px;
+}
+
+.fresh-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    color: #ccc;
+}
+
+.fresh-cart-badge {
+    background-color: #17a2b8;
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* --- HEADER 2: SWAGGER --- */
+.swagger-header {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.swagger-topbar {
+    background-color: #00c4cc;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 20px;
+    font-size: 8.5px;
+}
+
+.swagger-socials {
+    display: flex;
+    gap: 8px;
+}
+
+.swagger-promo {
+    font-weight: 500;
+}
+
+.swagger-top-links {
+    display: flex;
+    gap: 10px;
+}
+
+.swagger-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 22px;
+}
+
+.swagger-nav-left,
+.swagger-nav-right {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    font-size: 9.5px;
+    color: #e0e0e0;
+}
+
+.swagger-logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* --- HEADER 3: EMPORIUM --- */
+.emporium-header {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.emporium-topbar {
+    background-color: #2c1e38;
+    color: #e5dcec;
+    text-align: center;
+    font-size: 8.5px;
+    padding: 5px 0;
+}
+
+.emporium-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px 10px;
+    gap: 20px;
+}
+
+.emporium-logo {
+    font-size: 18px;
+    font-weight: 500;
+    color: #3b284a;
+    letter-spacing: -0.3px;
+}
+
+.emporium-search {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+}
+
+.emporium-search input {
+    width: 100%;
+    padding: 6px 12px 6px 28px;
+    border: 1px solid #e2e2e2;
+    border-radius: 3px;
+    font-size: 9.5px;
+    background-color: #fafafa;
+    outline: none;
+}
+
+.emporium-search i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9.5px;
+    color: #999;
+}
+
+.emporium-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emporium-cart-btn {
+    background-color: #882d61;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 9.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.emporium-nav-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 22px 10px;
+}
+
+.emporium-nav {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    font-size: 9px;
+    color: #666;
+}
+
+.emporium-nav li i {
+    font-size: 7px;
+    margin-left: 2px;
+}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 40px 20px;
+    /* Coral to soft orange gradient background */
+    background: linear-gradient(135deg, #f36265 0%, #f98c70 50%, #fbb07c 100%);
+  }
+
+  .header-card {
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* 1. FRESH Header */
+  .fresh-header {
+    background-color: #0b0b0b;
+    color: #ffffff;
+  }
+
+  .fresh-promo {
+    text-align: center;
+    font-size: 10px;
+    padding: 6px 10px;
+    border-bottom: 1px solid #222;
+    color: #cccccc;
+  }
+
+  .fresh-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+
+  .fresh-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .fresh-logo {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .fresh-nav {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: #e0e0e0;
+  }
+
+  .fresh-nav a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fresh-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .cart-badge {
+    background-color: #17c3b2;
+    color: #000;
+    font-weight: bold;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 2. Swagger Header */
+  .swagger-header {
+    background-color: #161616;
+    color: #ffffff;
+  }
+
+  .swagger-promo {
+    background-color: #00d2d3;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 20px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .swagger-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+
+  .swagger-nav-left, .swagger-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 11px;
+    color: #cccccc;
+    flex: 1;
+  }
+
+  .swagger-nav-right {
+    justify-content: flex-end;
+  }
+
+  .swagger-logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+
+  /* 3. Emporium Header */
+  .emporium-header {
+    background-color: #ffffff;
+    color: #333333;
+  }
+
+  .emporium-promo {
+    background-color: #213047;
+    color: #ffffff;
+    text-align: center;
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .emporium-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .emporium-logo {
+    font-size: 22px;
+    font-weight: 500;
+    color: #222;
+    letter-spacing: -0.5px;
+  }
+
+  .emporium-search {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dddddd;
+    border-radius: 3px;
+    padding: 6px 12px;
+    width: 320px;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .emporium-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .emporium-cart-btn {
+    background-color: #a61c54;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .emporium-bottom-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 10px 24px;
+    font-size: 11px;
+    color: #555555;
+  }
