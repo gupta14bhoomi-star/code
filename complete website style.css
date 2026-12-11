@@ -51,12 +51,18 @@ body::before {
 }
 
 .moda-logo {
+    font-family:"Rubik Puddles", system-ui;
     font-size: 23px;
     font-weight: 400;
     letter-spacing: 3px;
     color: #d6a449;
     text-align: center;
     margin-bottom: 14px;
+}
+.moda-logo:hover{
+    color:rgb(32, 15, 222);
+    border: 5px dotted rgb(141, 225, 238);
+    background-color:rgb(253, 143, 180);
 }
 
 .moda-search {
@@ -73,6 +79,8 @@ body::before {
     color: #555;
     outline: none;
 }
+.moda-search input:hover{
+    background-color:rgb(248, 147, 147);
 
 .moda-search i {
     position: absolute;
